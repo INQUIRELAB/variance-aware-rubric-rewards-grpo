@@ -22,7 +22,7 @@ Records: 2,206
 | val   | 204   |
 | test  | 194   |
 
-The train split is further divided 50/50 into disjoint subsets for supervised fine-tuning (SFT) and GRPO training. The val and test splits are not used during training.
+The train split is further divided into two random halves of 904 records for supervised fine-tuning (SFT) and GRPO training. No record is shared between the halves, although six question texts occur in both. The val and test splits are not used during training.
 
 ## Heart Themes
 
@@ -52,7 +52,7 @@ Each JSONL record contains 16 fields:
 | Field | Type | Description |
 |-------|------|-------------|
 | `question` | string | The original medical question |
-| `reference_answer` | string | Clinician-authored reference answer |
+| `reference_answer` | string | Reference answer from RaR-Medicine |
 | `question_source` | string | Source dataset for the question |
 | `rubric_count` | integer | Number of rubric criteria for this question |
 | `split` | string | Dataset split: `train`, `val`, or `test` |
